@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Email Spam Filter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        .container {
+            width: 50%;
+            margin: auto;
+        }
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 10px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        h2 {
+            margin-top: 20px;
+        }
+        .result {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        .spam { color: red; }
+        .ham { color: green; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Email Spam Filter (ML + Flask)</h1>
+    
+    <form method="POST">
+        <textarea name="email_text" placeholder="Enter email text here..."></textarea>
+        <button type="submit">Check</button>
+    </form>
+
+    {% if prediction %}
+        <h2>Result:</h2>
+        <div class="result {{ 'spam' if prediction=='SPAM' else 'ham' }}">
+            {{ prediction }}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
